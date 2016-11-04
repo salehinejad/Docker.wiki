@@ -123,12 +123,74 @@ Exec Format (json array):
 
 `CMD ['ping','127.0.0.1','-c','30']` : ping 30 times
 
-Then build the image and run the container such as `docker run -it hojjat/testimage:1.0`
+Then build the image and run the container such as `docker run -it hojjat/testimage:1.0`. We can overwrite the CMD instruction by adding an instruction when running the container such as `docker run -it hojjat/testimage:1.0 echo 'Hello World'`
+
+#ENTRYPOINT Instruction
+
+You cannot overwrite the command it runs at the runtime. The runtime is passes as parameters. Replacing CMD with ENTRYPOINT in the Dockerfile such as:
+
+`ENTRYPOINT ['ping']`
+
+After building, we can run the container as:
+
+`docker run hojjat/testimage:1.0 127.0.0.0.1 -c 50`
+
+So now we are passing the arguments to the ping.
+
+#Managing Images and Containers
+
+`docker ps -a` : to see the containers
+
+`docker start <container ID or Name>`  : start a container
+
+`docker stop <container ID or Name>`  : stop a container 
+
+`docker rm <container ID or Name>`  : delete a container (must be stopped first)
+
+`docker rmi <image ID/repo:tag>`  : delete local images
+
+
+#Getting Terminal Access to Container
+
+To start another process inside a container:
+
+`docker exec -i -t [container ID] /bin/bash`  : running a bash
+
+
+#Docker Hub Repositories
+
+Make an account on Docker Hub
+
+login in the terminal as `docker login`
+
+`docker push [repo:tag]` : local and Docker Hub repo must have same name and tag
+
+If the local repo is not similar name to the Hub, we can rename the local as:
+
+`docker tag [image ID] [repo:tag]` or `docker tag [local repo:tag] [Docker Hub repo:tag]` Basically the second argument is the new name.
+
+The image is under the tag tab.
+
+#Docker Volumes
+
+A designated directory in the container to persist data, independent of the container life cycle.
+
+`docker run -d -P -v /myvolume nginx:1.7` : execute a new container and mount the directory myvolume into tits file system
+
+`docker run -i -t -v /data/src:/test/src nginx:1.7`  :  execute a new container and map the first directory from the host into the second directory in the container
+
+##In Dockerfile
+
+`VOLUME /myvol`
+
+`VOLUME /www/website1.com /www/website2.com`
+
+`VOLUME ["myvol1","myvol2"]`
 
 #Commands
-docker version: server is the Daemon
+`docker version`: server is the Daemon
 
-docker images: shows images; images specified by repository:tag where shows the version; default is latest
+`docker images`: shows images; images specified by repository:tag where shows the version; default is latest
 
 docker run [options] [image] [command] [tag]: 
 
