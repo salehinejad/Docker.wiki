@@ -169,7 +169,11 @@ If the local repo is not similar name to the Hub, we can rename the local as:
 
 `docker tag [image ID] [repo:tag]` or `docker tag [local repo:tag] [Docker Hub repo:tag]` Basically the second argument is the new name.
 
-The image is under the tag tab.
+The pushed image is under the tag tab in the hub.
+
+`docker search image_name:latest` : To search for image_name
+
+`docker pull image_name` : To pull image_name 
 
 #Docker Volumes
 
@@ -179,6 +183,13 @@ A designated directory in the container to persist data, independent of the cont
 
 `docker run -i -t -v /data/src:/test/src nginx:1.7`  :  execute a new container and map the first directory from the host into the second directory in the container
 
+Example:
+
+docker run -d -P -v /www/website nginx
+
+docker exec -it <ID> bash  : goes to root level; the path is there
+
+
 ##In Dockerfile
 
 `VOLUME /myvol`
@@ -186,6 +197,46 @@ A designated directory in the container to persist data, independent of the cont
 `VOLUME /www/website1.com /www/website2.com`
 
 `VOLUME ["myvol1","myvol2"]`
+
+#Container Networking
+
+contaienr has its own IP address; 
+
+docker run -d -p 8080:80 nginx:1.7  : map (bind) port 80 on the container to 8080 on the host
+
+check `docker ps`; we can see the engine at host IP:port in the host;
+
+docker run -d **-P** nginx:1.7 : automatic port allocation
+
+Example:
+
+`FROM ubuntu:14.04`
+
+`RUN apt-get update`
+
+`RUN apt-get install -y nginx`
+
+`EXPOSE 80 443` : map these two ports to ports on the host with -P
+
+`CMD ["nginx","-g","daemon off;"]`
+
+##Linking containers
+
+Secure talking between containers. The web app (container) is connected to another one (like a database container) like:
+
+`docker run -d --name database_name postgres`  :   create the source container using the postgres 
+
+check with `docker ps`
+
+`docker run -d -P --name website --link database_name:db nginx`  :  create the recipient container and link it; --link: database_name:alias
+
+If you do cat /etc/hosts; The IP address is for the ddatabse_name container. The other way is:
+
+`docker inspect database_name | grep IPAddress`
+
+Example for micro-service applications:
+
+Container with Tomcat running;MySQL running,; or application on Tomcat needs to connect to MySQL
 
 #Commands
 `docker version`: server is the Daemon
