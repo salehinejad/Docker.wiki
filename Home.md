@@ -52,6 +52,65 @@ images are stored in a registry like ducker hub; each registry has different rep
 
 #Docker Orchestration
 
+#Building Images
+A docker image is a layer of images: kernel(parent image)/Debian(base image)/add emacs/addApache...
+
+all images are read only; to make it writable: add a writable layer using "docker commit"
+
+Here we are going to install curl on an Ubuntu image and write it as a new image, named <yourname>/curl:1.0
+
+docker commit [options] [container ID] [repository:tag]
+
+example: 
+docker run -i -t ubuntu:14.04 /bin/bash 
+
+apt-get isntall curl
+
+docker ps -a  : take the container ID
+
+docker commit <container ID> <yourname>/curl:1.0
+
+docker images : check the new image is there!
+
+
+The new image has necessary libraries installed! To verify installation of library run the image and run which <library_name>
+
+#Write a Dockerfile
+
+Its a configuration file to build a Docker image; Its more effective compared to using docker commit
+
+##Instruction:
+
+`FROM ubuntu:14.04`
+`RUN apt-get install vim`
+`RUN apt-get install curl`
+
+Aggregation of multiple RUN instruction using "&&":
+
+`RUN apt-get update && apt-get install -y \ curl \ vim \ openjdk-7-jdk`
+
+After writing the dockerfile, we have to build it:
+
+`docker build [options] [path]`
+
+path is build context where the files are stored, like source files;
+
+Example:
+
+`mkdir test`
+
+`cd test`
+
+`nano Dockerfile`
+
+`put stuff in Dockerfile`
+
+`docker build -t hojjat/testimage:1.0 .` : current dir as the context dir
+
+`docker images` : to check the new image is there
+
+`docker run -it hojjat/testimage:1.0 bash`  : to run the new made image
+
 
 #Commands
 docker version: server is the Daemon
