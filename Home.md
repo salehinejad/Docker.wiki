@@ -111,6 +111,19 @@ Example:
 
 `docker run -it hojjat/testimage:1.0 bash`  : to run the new made image
 
+#CMD Instruction
+
+To run shell commands when running the container. Only runs when we run the container, not building the image.
+
+Shell Format:
+
+`CMD ping 127.0.0.1 -c 30`
+
+Exec Format (json array):
+
+`CMD ['ping','127.0.0.1','-c','30']` : ping 30 times
+
+Then build the image and run the container such as `docker run -it hojjat/testimage:1.0`
 
 #Commands
 docker version: server is the Daemon
