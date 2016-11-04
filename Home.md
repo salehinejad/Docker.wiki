@@ -238,6 +238,11 @@ Example for micro-service applications:
 
 Container with Tomcat running;MySQL running,; or application on Tomcat needs to connect to MySQL
 
+#Docker in Continues Integration
+
+Integration of code with github and docker hub. Very useful.
+
+
 #Commands
 `docker version`: server is the Daemon
 
