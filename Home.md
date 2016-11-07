@@ -54,6 +54,16 @@ images are stored in a registry like ducker hub; each registry has different rep
 Docker machine is a tool that automatically provisions Docker hosts and installs the Docker Engine on them.
 
 for installation:
+https://github.com/docker/machine/releases
+
+docker-machine create --driver virtualbox testhost  : need to have VB installed
+
+for provisioning hosts in the cloud, for example DigitalOcean:
+
+docker-machine create --driver digitalocean --digitalocean-access-token <your token access> --digitalocean-size 2gb testhost
+
+
+
 
 
 #Building Images
