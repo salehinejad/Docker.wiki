@@ -51,6 +51,10 @@ Images are read-only templates to create containers; more than one images can be
 images are stored in a registry like ducker hub; each registry has different repositories like one for ubuntue 
 
 #Docker Orchestration
+Docker machine is a tool that automatically provisions Docker hosts and installs the Docker Engine on them.
+
+for installation:
+
 
 #Building Images
 A docker image is a layer of images: kernel(parent image)/Debian(base image)/add emacs/addApache...
@@ -242,6 +246,70 @@ Container with Tomcat running;MySQL running,; or application on Tomcat needs to 
 
 Integration of code with github and docker hub. Very useful.
 
+#Logging
+
+docker logs <container name>  : view the containers PID 1 process
+
+docker logs -f <container name>  : view and follow the output (does not close the session)
+
+docker logs -f --tail 1 <container name>
+
+docker run -d -P -v /nginxlogs:/var/log/nginx nginx  : map a host folder to the application's application log folder in the container
+
+docker run -d -P -v /container/logs/nginx:/var/log/nginx nginx : can access the log files in the directory
+
+docker inspect : dumps all properties in a json 
+
+docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' <container name>
+
+or  below to grab the IP address:
+
+docker inspect --format '{{ .NetworkSettings.IPAddress }}' <container name>
+
+# Start/Stop Docker daemon
+
+If running Docker as a service:
+
+sudo service docker stop/start/restart
+
+
+Run Docker executable in daemon mode:
+
+sudo docker -d & 
+
+pidof docker  :  get Docker PID
+
+send a SIGTERM to the Docker process to stop it:
+
+`sudo kill $(pidof docker)`
+
+#Docker daemon upstart configuration file
+
+located in /etc/default/docker
+
+inside the docker file:
+
+DOCKER_OPTS to control the startup options for daemon when running as a service;
+
+also can setup proxy in it:
+
+export https_proxy=https://IP:PORT
+
+We need to restart the docer for changes to take effect:
+
+sudo service docker restart
+
+start daemon with log level of debug and allow connections to an insecure registry at the domain of myserver.org:
+
+DOCKER_OPTS="--log-level debug --insecure-registry myserver.org:5000"
+
+Run docker daemon with debug log level (log written on terminal)
+
+`sudo docker -d --log-level=debug`
+
+Configuration in DOCKER_OPS (log output will be written to /var/log/upstart/docker.log)
+
+`DOCKER_OPTS="--log-level debug"`
 
 #Commands
 `docker version`: server is the Daemon
@@ -273,6 +341,8 @@ docker run -id ubuntu : interactive detached mode
 docker logs [container id] : to observe output of detached mode
 
 docker run -d -P tomcat:7 : port mapping; mapping a port to 8080/tcp because tomcat uses; if you go to url:port in the browser in host you see the webserver running
+
+
 
 
 
