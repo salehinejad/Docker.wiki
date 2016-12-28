@@ -321,6 +321,17 @@ Configuration in DOCKER_OPS (log output will be written to /var/log/upstart/dock
 
 `DOCKER_OPTS="--log-level debug"`
 
+#Push and Pull Images  
+docker tag image_ID salehinejad/name_image:latest(or tag) //creates new tagged image  
+docker images //to see the new images  
+docker login    
+docker push salehinejad/name_image   
+
+docker rmi -f image_id(or image name)  //to remove image  
+
+docker run salehinejad/my_image //to pull and run image from repo  
+
+
 #Commands
 `docker version`: server is the Daemon
 
