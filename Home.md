@@ -364,10 +364,10 @@ docker logs [container id] : to observe output of detached mode
 docker run -d -P tomcat:7 : port mapping; mapping a port to 8080/tcp because tomcat uses; if you go to url:port in the browser in host you see the webserver running
 
 ###Remove exited images  
-sudo docker ps -a | grep Exit | cut -d ' ' -f 1 | xargs sudo docker rm  
+    `sudo docker ps -a | grep Exit | cut -d ' ' -f 1 | xargs sudo docker rm` 
 
 ###Remove untagged images  
-docker rmi $(docker images | grep "^<none>" | awk "{print $3}")
+    `docker rmi $(docker images | grep "^<none>" | awk "{print $3}")`
 
 
 
