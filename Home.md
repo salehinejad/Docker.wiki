@@ -166,7 +166,7 @@ So now we are passing the arguments to the ping.
 
 #Getting Terminal Access to Container
 
-To start another process inside a container:
+To start another process/long-in inside a container:
 
 `docker exec -i -t [container ID] /bin/bash`  : running a bash
 
